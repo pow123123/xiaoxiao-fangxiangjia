@@ -1,0 +1,35 @@
+{
+  "projectId": "1170880553784760708",
+  "designSystemName": "Pastel Storybook Town",
+  "assetId": "assets/0403b9d5e3654dcdac53c94a85e8e381",
+  "colors": {
+    "cloud-mint-meadow": "#F3FBF7",
+    "storybook-paper-white": "#FFFFFF",
+    "soft-mint-mist": "#E5F6EE",
+    "mint-meadow-green": "#2EC492",
+    "deep-meadow-press": "#1FA67A",
+    "sunrise-peach-coral": "#FF8A65",
+    "sunflower-buttercup": "#FFB830",
+    "twilight-lavender": "#B589F5",
+    "polaris-sky-blue": "#4DA6FF",
+    "deep-pine-ink": "#1E3A34",
+    "soft-sage-slate": "#5C7C74",
+    "pastel-border-mint": "#D7EFE3",
+    "primary": "#006c4d",
+    "surface": "#f4fbf5"
+  },
+  "borderRadius": {
+    "DEFAULT": "1rem",
+    "lg": "2rem",
+    "xl": "3rem",
+    "full": "9999px"
+  },
+  "typography": {
+    "headline-display": "36px/44px 800",
+    "headline-lg": "24px/32px 700",
+    "headline-md": "20px/28px 700",
+    "body-lg": "18px/26px 600",
+    "body-md": "16px/24px 500",
+    "label-sm": "13px/18px 500"
+  }
+}

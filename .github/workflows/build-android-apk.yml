@@ -1,0 +1,89 @@
+name: Cloud Build Android APK (vivo X500 Pro)
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    name: Build & Release Android APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Install frontend & Capacitor dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Type-check & build web bundle
+        run: npm run build
+
+      - name: Generate Android project & apply vivo X500 Pro customizations
+        env:
+          GITHUB_RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          npx cap add android
+          node scripts/configure-android.mjs
+          npx cap sync android
+
+      - name: Compile Android Debug APK (ready to install directly)
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Prepare named APK output
+        run: |
+          mkdir -p release-apk
+          APK_NAME="xiaoxiao-fangxiangjia-v1.0.${{ github.run_number }}-vivo-x500pro.apk"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "release-apk/${APK_NAME}"
+          ls -lh "release-apk/${APK_NAME}"
+          sha256sum "release-apk/${APK_NAME}"
+          echo "APK_NAME=${APK_NAME}" >> "$GITHUB_ENV"
+
+      - name: Upload APK as Workflow Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: xiaoxiao-fangxiangjia-apk-build-${{ github.run_number }}
+          path: release-apk/*.apk
+          retention-days: 30
+
+      - name: Publish APK to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: 小小方向家 v1.0.${{ github.run_number }}（vivo X500 Pro 适配版）
+          body: |
+            ## 🧭 小小方向家 · 童话小镇方向大冒险（4–6岁儿童版）
+
+            **专为 vivo X500 Pro（Android 17 / OriginOS 7）竖屏全面屏优化**
+
+            ### ✨ 本次云端打包内容
+            - **定一推三小能手**：支持标准视角与旋转视角，顺时针口诀 + 相对好朋友动态提示
+            - **布置我家的地图**：自定义我家东、南、西、北四个方向上的地标，支持家长自由输入，实时同步题库
+            - **小小方向播报员**：专项训练“我家的北面有什么 / 什么在我家的北面 / 超市在我家北面，我家在超市南面”三大句式，支持**走过去回头看**相对视角切换
+            - **神奇实景小罗盘**：支持手机真实指南针感应与手动转盘模拟，离线中文语音播报
+
+            ### 📱 vivo X500 Pro 安装步骤
+            1. 用手机浏览器直接点击下方 `${{ env.APK_NAME }}` 下载。
+            2. 点击已下载的 APK 文件，按提示开启「允许安装未知应用 / 外部来源应用」。
+            3. 安装完成打开即可使用（**完全离线可用**，无需登录，无广告）。
+          files: release-apk/*.apk

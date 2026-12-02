@@ -1,0 +1,58 @@
+{
+  "projectId": "1170880553784760708",
+  "title": "小小方向家 · 童话小镇方向大冒险",
+  "deviceType": "MOBILE",
+  "designSystem": {
+    "assetId": "assets/0403b9d5e3654dcdac53c94a85e8e381",
+    "displayName": "Pastel Storybook Town",
+    "designMdPath": ".stitch/DESIGN.md"
+  },
+  "Last Sync Time": "2026-12-02T18:36:30+08:00",
+  "screens": {
+    "home": {
+      "screenId": "967546a136814505bd0f22f05bb52cc9",
+      "label": "首页 - 小小方向家",
+      "sourceScreen": "projects/1170880553784760708/screens/967546a136814505bd0f22f05bb52cc9",
+      "width": 780,
+      "height": 2690,
+      "html": ".stitch/designs/home.html",
+      "screenshot": ".stitch/designs/home.png"
+    },
+    "deduction": {
+      "screenId": "3ec27e7309e747ffae2e0d45a2706e67",
+      "label": "定一推三小能手",
+      "sourceScreen": "projects/1170880553784760708/screens/3ec27e7309e747ffae2e0d45a2706e67",
+      "width": 780,
+      "height": 1892,
+      "html": ".stitch/designs/deduction.html",
+      "screenshot": ".stitch/designs/deduction.png"
+    },
+    "home-map": {
+      "screenId": "af31fe166ffa4afe9809570e9e879386",
+      "label": "布置我家的地图",
+      "sourceScreen": "projects/1170880553784760708/screens/af31fe166ffa4afe9809570e9e879386",
+      "width": 780,
+      "height": 2384,
+      "html": ".stitch/designs/home-map.html",
+      "screenshot": ".stitch/designs/home-map.png"
+    },
+    "quiz": {
+      "screenId": "7fe18c4214844ad193aad93471f657b4",
+      "label": "小小方向播报员 - 相对视角与句式表达",
+      "sourceScreen": "projects/1170880553784760708/screens/7fe18c4214844ad193aad93471f657b4",
+      "width": 780,
+      "height": 2466,
+      "html": ".stitch/designs/quiz.html",
+      "screenshot": ".stitch/designs/quiz.png"
+    },
+    "compass": {
+      "screenId": "e0212275b2a440f584280ffd3ed53168",
+      "label": "神奇实景小罗盘",
+      "sourceScreen": "projects/1170880553784760708/screens/e0212275b2a440f584280ffd3ed53168",
+      "width": 780,
+      "height": 2664,
+      "html": ".stitch/designs/compass.html",
+      "screenshot": ".stitch/designs/compass.png"
+    }
+  }
+}

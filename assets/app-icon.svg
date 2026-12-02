@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#2EC492" />
+  <circle cx="256" cy="256" r="184" fill="#F3FBF7" stroke="#FFFFFF" stroke-width="18" />
+  <circle cx="256" cy="256" r="142" fill="none" stroke="#D7EFE3" stroke-width="10" stroke-dasharray="14 14" />
+  <!-- Cardinal Dots -->
+  <circle cx="256" cy="96" r="22" fill="#4DA6FF" />
+  <circle cx="416" cy="256" r="22" fill="#FF8A65" />
+  <circle cx="256" cy="416" r="22" fill="#FFB830" />
+  <circle cx="96" cy="256" r="22" fill="#B589F5" />
+  <!-- Compass Needle -->
+  <polygon points="256,134 294,256 256,236 218,256" fill="#4DA6FF" />
+  <polygon points="256,378 294,256 256,276 218,256" fill="#FF8A65" />
+  <circle cx="256" cy="256" r="28" fill="#FFB830" stroke="#FFFFFF" stroke-width="10" />
+</svg>

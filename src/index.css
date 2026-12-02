@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    min-height: 100dvh;
+    margin: 0;
+    padding: 0;
+    background-color: #f3fbf7;
+    color: #1e3a34;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+    touch-action: manipulation;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer utilities {
+  .pt-safe {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  .pb-safe {
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), 12px);
+  }
+
+  .tactile-btn {
+    transition: transform 120ms ease, box-shadow 120ms ease;
+  }
+
+  .tactile-btn:active {
+    transform: translateY(3px) scale(0.98);
+  }
+
+  .sticker-outline {
+    box-shadow: 0 0 0 3px #ffffff, 0 8px 20px rgba(46, 196, 146, 0.14);
+  }
+}
